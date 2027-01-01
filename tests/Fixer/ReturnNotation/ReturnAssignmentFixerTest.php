@@ -17,6 +17,7 @@ namespace PhpCsFixer\Tests\Fixer\ReturnNotation;
 use PhpCsFixer\ConfigurationException\InvalidFixerConfigurationException;
 use PhpCsFixer\Fixer\ReturnNotation\ReturnAssignmentFixer;
 use PhpCsFixer\Tests\Test\AbstractFixerTestCase;
+use PhpCsFixer\WhitespacesFixerConfig;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhp;
@@ -1722,6 +1723,28 @@ function foo() {
                     return $a;
                 }
                 PHP,
+        ];
+    }
+
+    /**
+     * @dataProvider provideWithWhitespacesConfigCases
+     */
+    #[DataProvider('provideWithWhitespacesConfigCases')]
+    public function testWithWhitespacesConfig(string $expected, ?string $input = null): void
+    {
+        $this->fixer->setWhitespacesConfig(new WhitespacesFixerConfig("\t", "\r\n"));
+
+        $this->doTest($expected, $input);
+    }
+
+    /**
+     * @return iterable<int, array{string, string}>
+     */
+    public static function provideWithWhitespacesConfigCases(): iterable
+    {
+        yield [
+            "<?php\r\nfunction foo()\r\n{\r\n\treturn bar();\r\n}\r\n",
+            "<?php\r\nfunction foo()\r\n{\r\n\t\$a = bar();\r\n\r\n\treturn \$a;\r\n}\r\n",
         ];
     }
 

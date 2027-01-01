@@ -16,6 +16,7 @@ namespace PhpCsFixer\Tests\Fixer\Phpdoc;
 
 use PhpCsFixer\Fixer\Phpdoc\NoBlankLinesAfterPhpdocFixer;
 use PhpCsFixer\Tests\Test\AbstractFixerTestCase;
+use PhpCsFixer\WhitespacesFixerConfig;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -412,6 +413,28 @@ class Foo {}',
                     }
                 }
                 EOF,
+        ];
+    }
+
+    /**
+     * @dataProvider provideWithWhitespacesConfigCases
+     */
+    #[DataProvider('provideWithWhitespacesConfigCases')]
+    public function testWithWhitespacesConfig(string $expected, ?string $input = null): void
+    {
+        $this->fixer->setWhitespacesConfig(new WhitespacesFixerConfig("\t", "\r\n"));
+
+        $this->doTest($expected, $input);
+    }
+
+    /**
+     * @return iterable<int, array{string, string}>
+     */
+    public static function provideWithWhitespacesConfigCases(): iterable
+    {
+        yield [
+            "<?php\r\nclass Foo\r\n{\r\n\t/**\r\n\t * Constant!\r\n\t */\r\n\tconst BAR = 1;\r\n}\r\n",
+            "<?php\r\nclass Foo\r\n{\r\n\t/**\r\n\t * Constant!\r\n\t */\r\n\r\n\tconst BAR = 1;\r\n}\r\n",
         ];
     }
 }
