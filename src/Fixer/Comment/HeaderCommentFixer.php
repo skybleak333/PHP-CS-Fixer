@@ -316,7 +316,7 @@ final class HeaderCommentFixer extends AbstractFixer implements ConfigurableFixe
 
         $lines = implode("\n", \array_map(
             static fn (string $line): string => ' *' === $line ? '' : (str_starts_with($line, ' * ') ? substr($line, 3) : $line),
-            \array_slice(explode("\n", $currentHeaderComment), 1, -1),
+            \array_slice(explode("\n", str_replace("\r", '', $currentHeaderComment)), 1, -1),
         ));
 
         return Preg::match($this->configuration['validator'], $lines);

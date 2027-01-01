@@ -796,6 +796,16 @@ class Foo {}',
             ],
         ];
 
+        yield 'using validator, existing comment with Windows line endings matches' => [
+            "<?php\r\n\r\n/*\r\n * This file is part of the xxx.\r\n *\r\n * (c) Foo Bar <foo@bar.com>\r\n *\r\n * This\r\n * is\r\n * sub\r\n * note.\r\n *\r\n * For the full copyright and license information, please view the LICENSE\r\n * file that was distributed with this source code.\r\n */\r\n\r\nnamespace A;\r\n",
+            null,
+            [
+                'header' => $fileHeaderComment,
+                'validator' => $fileHeaderCommentValidator,
+            ],
+            new WhitespacesFixerConfig('    ', "\r\n"),
+        ];
+
         yield 'default configuration' => [
             '<?php
 
