@@ -86,6 +86,12 @@ final class NoEmptyPhpdocFixerTest extends AbstractFixerTestCase
                 ',
         ];
 
+        yield 'PHPDoc as the only separator' => [
+            '<?php final class Foo { public function bar() { return 1; } }',
+            '<?php final/** */class/** */Foo { public/**
+            */function/** */bar() { return/** */1; } }',
+        ];
+
         yield 'PHPDoc on its own line' => [
             <<<'PHP'
                 <?php
@@ -98,6 +104,16 @@ final class NoEmptyPhpdocFixerTest extends AbstractFixerTestCase
                 /** */
                 echo $b;
                 PHP,
+        ];
+
+        yield 'PHPDoc on its own line at the end of the file' => [
+            "<?php\necho 1;\n",
+            "<?php\necho 1;\n/** */",
+        ];
+
+        yield 'PHPDoc on its own line before a line break at the end of the file' => [
+            "<?php\necho 1;\n",
+            "<?php\necho 1;\n/** */\n",
         ];
 
         yield 'PHPDoc on its own line with empty line before' => [

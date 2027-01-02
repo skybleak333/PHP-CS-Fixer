@@ -841,6 +841,24 @@ final class GlobalNamespaceImportFixerTest extends AbstractFixerTestCase
             ['import_classes' => true],
         ];
 
+        yield 'import_classes (true) - last import at the end of the file' => [
+            <<<'EXPECTED'
+                <?php
+                namespace Test;
+                function f(Foo $foo) {}
+                use Bar\Baz;
+                use Foo;
+
+                EXPECTED,
+            <<<'INPUT'
+                <?php
+                namespace Test;
+                function f(\Foo $foo) {}
+                use Bar\Baz;
+                INPUT,
+            ['import_classes' => true],
+        ];
+
         yield 'import_classes (true) - handle typehints' => [
             <<<'EXPECTED'
                 <?php
@@ -1379,6 +1397,28 @@ class Bar
     #[\AnAttribute2, \AnAttribute3]
     public function f2() {}
 }',
+            [
+                'import_classes' => true,
+                'import_constants' => true,
+                'import_functions' => true,
+            ],
+        ];
+
+        yield 'attributes with arguments' => [
+            <<<'EXPECTED'
+                <?php
+                namespace Foo;
+                use AnAttribute1;
+                use AnAttribute2;
+                #[AnAttribute1(1), AnAttribute2(2)]
+                class Bar {}
+                EXPECTED,
+            <<<'INPUT'
+                <?php
+                namespace Foo;
+                #[\AnAttribute1(1), \AnAttribute2(2)]
+                class Bar {}
+                INPUT,
             [
                 'import_classes' => true,
                 'import_constants' => true,

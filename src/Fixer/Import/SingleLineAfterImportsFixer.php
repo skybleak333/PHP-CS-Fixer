@@ -99,7 +99,7 @@ final class SingleLineAfterImportsFixer extends AbstractFixer implements Whitesp
 
             // if previous line ends with comment and current line starts with whitespace, use current indent
             if ($tokens[$index - 1]->isWhitespace(" \t") && $tokens[$index - 2]->isGivenKind(\T_COMMENT)) {
-                $indent = $tokens[$index - 1]->getContent();
+                $indent = $tokens[$index - 1]->content;
             } elseif ($tokens[$index - 1]->isWhitespace()) {
                 $indent = Utils::calculateTrailingWhitespaceIndent($tokens[$index - 1]);
             }
@@ -122,7 +122,7 @@ final class SingleLineAfterImportsFixer extends AbstractFixer implements Whitesp
             } else {
                 $newline = $ending;
                 $tokens[$semicolonIndex]->isGivenKind(\T_CLOSE_TAG) ? --$insertIndex : ++$insertIndex;
-                if ($tokens[$insertIndex]->isWhitespace(" \t") && $tokens[$insertIndex + 1]->isComment()) {
+                if ($tokens[$insertIndex]->isWhitespace(" \t") && $tokens->offsetExists($insertIndex + 1) && $tokens[$insertIndex + 1]->isComment()) {
                     ++$insertIndex;
                 }
 
@@ -136,18 +136,18 @@ final class SingleLineAfterImportsFixer extends AbstractFixer implements Whitesp
                     $newline .= $ending;
                 }
 
-                if ($tokens[$insertIndex]->isWhitespace()) {
+                if ($tokens->offsetExists($insertIndex) && $tokens[$insertIndex]->isWhitespace()) {
                     $nextToken = $tokens[$insertIndex];
-                    if (2 === substr_count($nextToken->getContent(), "\n")) {
+                    if (2 === substr_count($nextToken->content, "\n")) {
                         continue;
                     }
                     $nextMeaningfulAfterUseIndex = $tokens->getNextMeaningfulToken($insertIndex);
                     if (null !== $nextMeaningfulAfterUseIndex && $tokens[$nextMeaningfulAfterUseIndex]->isGivenKind(\T_USE)) {
-                        if (substr_count($nextToken->getContent(), "\n") < 1) {
-                            $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline.$indent.ltrim($nextToken->getContent(), TrimCharacters::PRE_8_6_DEFAULT)]);
+                        if (substr_count($nextToken->content, "\n") < 1) {
+                            $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline.$indent.ltrim($nextToken->content, TrimCharacters::DEFAULT)]);
                         }
                     } else {
-                        $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline.$indent.ltrim($nextToken->getContent(), TrimCharacters::PRE_8_6_DEFAULT)]);
+                        $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline.$indent.ltrim($nextToken->content, TrimCharacters::DEFAULT)]);
                     }
                 } else {
                     $tokens->insertAt($insertIndex, new Token([\T_WHITESPACE, $newline.$indent]));

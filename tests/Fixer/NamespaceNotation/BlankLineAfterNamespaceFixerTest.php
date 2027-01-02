@@ -44,10 +44,20 @@ final class BlankLineAfterNamespaceFixerTest extends AbstractFixerTestCase
     }
 
     /**
-     * @return iterable<int, array{0: string, 1?: string}>
+     * @return iterable<array{0: string, 1?: string}>
      */
     public static function provideFixCases(): iterable
     {
+        yield 'space at the end of the file' => [
+            "<?php\nnamespace A;\n",
+            "<?php\nnamespace A; ",
+        ];
+
+        yield 'comment and space at the end of the file' => [
+            "<?php\nnamespace A; /* comment */\n",
+            "<?php\nnamespace A; /* comment */ ",
+        ];
+
         yield [
             '<?php namespace A\B?>
                 <?php
