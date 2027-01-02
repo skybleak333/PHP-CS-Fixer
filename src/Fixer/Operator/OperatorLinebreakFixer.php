@@ -156,9 +156,7 @@ final class OperatorLinebreakFixer extends AbstractFixer implements Configurable
         while ($index > 1) {
             --$index;
 
-            $token = $tokens[$index];
-
-            if (!isset($this->operators[$token->isArray() ? $token->getId() : $token->getContent()])) {
+            if (!isset($this->operators[$tokens[$index]->kind])) {
                 continue;
             }
 
