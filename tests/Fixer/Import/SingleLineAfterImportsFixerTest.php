@@ -53,6 +53,16 @@ final class SingleLineAfterImportsFixerTest extends AbstractFixerTestCase
             "<?php use Foo\\Bar; // comment\f\nclass Example {}",
         ];
 
+        yield 'comment at the end of the file' => [
+            "<?php\nuse A\\B; // comment\n\n",
+            "<?php\nuse A\\B; // comment",
+        ];
+
+        yield 'space at the end of the file' => [
+            "<?php\nuse A\\B;\n\n",
+            "<?php\nuse A\\B; ",
+        ];
+
         yield [
             '<?php
 use D;

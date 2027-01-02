@@ -101,7 +101,7 @@ final class BlankLineAfterNamespaceFixer extends AbstractFixer implements Whites
                 }
                 $nextNextIndex = $tokens->getNonEmptySibling($nextIndex, 1);
 
-                if (!$tokens[$nextNextIndex]->isComment()) {
+                if (null === $nextNextIndex || !$tokens[$nextNextIndex]->isComment()) {
                     break;
                 }
             }

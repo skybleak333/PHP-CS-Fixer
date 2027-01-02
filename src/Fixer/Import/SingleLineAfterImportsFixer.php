@@ -122,7 +122,7 @@ final class SingleLineAfterImportsFixer extends AbstractFixer implements Whitesp
             } else {
                 $newline = $ending;
                 $tokens[$semicolonIndex]->isGivenKind(\T_CLOSE_TAG) ? --$insertIndex : ++$insertIndex;
-                if ($tokens[$insertIndex]->isWhitespace(" \t") && $tokens[$insertIndex + 1]->isComment()) {
+                if ($tokens[$insertIndex]->isWhitespace(" \t") && $tokens->offsetExists($insertIndex + 1) && $tokens[$insertIndex + 1]->isComment()) {
                     ++$insertIndex;
                 }
 
@@ -136,7 +136,7 @@ final class SingleLineAfterImportsFixer extends AbstractFixer implements Whitesp
                     $newline .= $ending;
                 }
 
-                if ($tokens[$insertIndex]->isWhitespace()) {
+                if ($tokens->offsetExists($insertIndex) && $tokens[$insertIndex]->isWhitespace()) {
                     $nextToken = $tokens[$insertIndex];
                     if (2 === substr_count($nextToken->content, "\n")) {
                         continue;
